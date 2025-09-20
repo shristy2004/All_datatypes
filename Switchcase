@@ -1,0 +1,138 @@
+#include <stdio.h>
+int main() {
+    int choice, dist, days;
+    char mot, acc;
+    int transport_expenses, bus_fare, rail_fare, flight_fare;
+    int petrol_uses, cost_of_petrol, petrol_expenditure;
+    int p_uses, cost_of_p, p_expenditure;
+    int total_fareB, total_fareC, fast_tagC;
+    int hstay_fare, hotel_fare, stay_expenses;
+    int breakfast_price, lunch_price, dinner_price, food_expenses, totalfood_expenses;
+
+    printf("Enter distance from source: ");
+    scanf("%d", &dist);
+
+    printf("\nEnter the details about trip\n");
+    printf("1. Travel Fare\n");
+    printf("2. Accommodation charges\n");
+    printf("3. Food expenses\n");
+    printf("4. Food Decision making\n");
+    scanf("%d", &choice);
+
+    switch (choice) {
+        case 1:
+            printf("Planning trip for Delhi \n");
+            printf("How many days you are going to stay: ");
+            scanf("%d", &days);
+
+            printf("Choose Transportation \n");
+            printf("B: Bus \n");
+            printf("T: Train \n");
+            printf("F: Flight \n");
+            printf("M: Motorcycle \n");
+            printf("C: Car \n");
+            scanf(" %c", &mot);   // space before %c to skip newline
+
+            switch (mot) {
+                case 'B':
+                    printf("Enter bus fare: ");
+                    scanf("%d", &bus_fare);
+                    transport_expenses = bus_fare;
+                    printf("Total fare: %d\n", transport_expenses);
+                    break;
+
+                case 'T':
+                    printf("Enter rail fare: ");
+                    scanf("%d", &rail_fare);
+                    transport_expenses = rail_fare;
+                    printf("Total fare: %d\n", transport_expenses);
+                    break;
+
+                case 'F':
+                    printf("Enter flight fare: ");
+                    scanf("%d", &flight_fare);
+                    transport_expenses = flight_fare;
+                    printf("Total fare: %d\n", transport_expenses);
+                    break;
+
+                case 'M':
+                    printf("Enter approx litres of petrol used for bike: ");
+                    scanf("%d", &petrol_uses);
+                    printf("Cost of petrol per litre: ");
+                    scanf("%d", &cost_of_petrol);
+                    petrol_expenditure = petrol_uses * cost_of_petrol;
+                    total_fareB = dist * petrol_expenditure;
+                    printf("Petrol fare: %d\n", petrol_expenditure);
+                    printf("Total Fare: %d\n", total_fareB);
+                    break;
+
+                case 'C':
+                    printf("Enter approx litres of petrol used for car: ");
+                    scanf("%d", &p_uses);
+                    printf("Cost of petrol per litre: ");
+                    scanf("%d", &cost_of_p);
+                    printf("Enter fasttag cost for car: ");
+                    scanf("%d", &fast_tagC);
+                    p_expenditure = p_uses * cost_of_p;
+                    total_fareC = dist * p_expenditure + fast_tagC;
+                    printf("Petrol fare: %d\n", p_expenditure);
+                    printf("Total Fare: %d\n", total_fareC);
+                    break;
+
+                default:
+                    printf("Enter valid choice\n");
+            }
+            break;
+
+        case 2:
+            printf("Choose type of accommodation \n");
+            printf("H: Hotel \n");
+            printf("S: Home Stay \n");
+            scanf(" %c", &acc);
+
+            switch (acc) {
+                case 'H':
+                    printf("Enter hotel fare for 1 day: ");
+                    scanf("%d", &hotel_fare);
+                    printf("Enter number of days: ");
+                    scanf("%d", &days);
+                    stay_expenses = hotel_fare * days;
+                    printf("Total expenses for hotel: %d\n", stay_expenses);
+                    break;
+
+                case 'S':
+                    printf("Enter home stay fare for 1 day: ");
+                    scanf("%d", &hstay_fare);
+                    printf("Enter number of days: ");
+                    scanf("%d", &days);
+                    stay_expenses = hstay_fare * days;
+                    printf("Total expenses for home stay: %d\n", stay_expenses);
+                    break;
+
+                default:
+                    printf("Enter a valid choice\n");
+                    break;
+            }
+            break;
+
+        case 3:
+            printf("Enter number of days: ");
+            scanf("%d", &days);
+            printf("Enter price for breakfast: ");
+            scanf("%d", &breakfast_price);
+            printf("Enter price for lunch: ");
+            scanf("%d", &lunch_price);
+            printf("Enter price for dinner: ");
+            scanf("%d", &dinner_price);
+            food_expenses = breakfast_price + lunch_price + dinner_price;
+            totalfood_expenses = food_expenses * days;
+            printf("Total food expenses for the trip: %d\n", totalfood_expenses);
+            break;
+
+        default:
+            printf("Enter valid choice\n");
+            break;
+    }
+
+    return 0;
+}
